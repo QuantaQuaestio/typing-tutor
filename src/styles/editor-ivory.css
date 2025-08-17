@@ -1,0 +1,62 @@
+/* Light (ivory) editor surface for strong contrast against a dark UI. */
+/* Only targets CodeMirror so the rest of the app stays dark. */
+:root {
+  /* Pick your flavor of “dull ivory” */
+  --editor-ivory: #F4EFE5;  /* soft ivory */
+  /* Alternatives:
+     --editor-ivory: #EFEBD6;  // duller ivory
+     --editor-ivory: #F2ECD7;  // slightly warmer
+  */
+  --editor-ink: #0f1419;      /* near-black text for readability */
+  --editor-muted: #596775;    /* subtle gutter/placeholder */
+  --editor-border: #d7d2c6;   /* light border that fits ivory */
+  --editor-shadow: rgba(0, 0, 0, 0.18);
+  --editor-selection: rgba(29, 155, 240, 0.28); /* accent blue, light bg */
+}
+
+/* Optional: if your CodeEditor wrapper <div> has inline borders,
+   these ensure the theme wins. */
+div:has(> .cm-editor) {
+  border: 1px solid var(--editor-border) !important;
+  border-radius: 10px;
+  background: transparent !important;
+  box-shadow: 0 6px 18px var(--editor-shadow);
+}
+
+/* The editor pane itself */
+.cm-editor {
+  background-color: var(--editor-ivory) !important;
+  color: var(--editor-ink) !important;
+  border-radius: 10px;
+  border: 1px solid var(--editor-border);
+}
+
+/* Gutter (line numbers, if enabled) */
+.cm-gutters {
+  background-color: transparent !important;
+  color: var(--editor-muted) !important;
+  border-right: 1px solid var(--editor-border) !important;
+}
+
+/* Text, cursor, placeholder */
+.cm-content {
+  caret-color: var(--editor-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cm-cursor { border-left-color: var(--editor-ink) !important; }
+.cm-placeholder { color: var(--editor-muted) !important; }
+
+/* Selection & active line on light background */
+.cm-activeLine { background-color: rgba(0, 0, 0, 0.04) !important; }
+.cm-selectionBackground,
+.cm-selectionLayer .cm-selectionBackground {
+  background-color: var(--editor-selection) !important;
+}
+
+/* Keep per-character feedback vivid on the dark reference block */
+body .correct { color: var(--correct); }
+body .incorrect { color: var(--incorrect); }
+

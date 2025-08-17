@@ -1,0 +1,15 @@
+.code-display {
+  background: #eee;
+  padding: 10px;
+  font-family: monospace;
+  white-space: pre-wrap;
+}
+
+.correct {
+  color: green;
+}
+
+.incorrect {
+  color: red;
+}
+

@@ -1,0 +1,78 @@
+/* Global "Twitter/X Dim" inspired theme + overrides for your components & CodeMirror */
+:root{
+  --bg: #15202b;          /* Dim background */
+  --bg-elevated: #192734; /* Cards/editor surfaces */
+  --border: #22303c;
+  --text: #e7e9ea;        /* Off-white text */
+  --muted: #8899a6;
+  --accent: #1d9bf0;      /* Twitter/X blue */
+  --correct: #00ba7c;
+  --incorrect: #f4212e;
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji",
+                "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--accent); }
+
+/* Buttons (e.g., home block buttons) */
+button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:hover { background: rgba(255,255,255,0.06); }
+
+/* Your CodeDisplay styles (override with higher specificity) */
+body .code-display {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Green/red per-character feedback */
+body .correct { color: var(--correct); }
+body .incorrect { color: var(--incorrect); }
+
+/* Generic inputs (if any) */
+textarea, input, select {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* CodeMirror 6 overrides */
+.cm-editor {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.cm-gutters {
+  background-color: var(--bg-elevated) !important;
+  color: var(--muted) !important;
+  border-right: 1px solid var(--border) !important;
+}
+.cm-activeLine { background-color: rgba(255,255,255,0.05) !important; }
+.cm-selectionBackground,
+.cm-selectionLayer .cm-selectionBackground {
+  background-color: rgba(29,155,240,0.35) !important; /* accent */
+}
+.cm-cursor { border-left-color: var(--text) !important; }
+

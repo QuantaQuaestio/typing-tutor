@@ -1,3 +1,7 @@
+import './styles/twitter-theme.css';
+import './styles/editor-ivory.css';
+// optional, if you want Inter
+// import './styles/inter-font.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';

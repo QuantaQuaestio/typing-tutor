@@ -1,0 +1,62 @@
+/* Contrast overrides to make the typing editor pop against the reference block. */
+:root {
+  /* Onyx base + editor-specific tokens */
+  --onyx: #0f1419;
+  --editor-bg: rgba(15, 20, 25, 0.88);  /* semi-translucent onyx */
+  --editor-border: #2b3945;
+  --editor-shadow: rgba(0, 0, 0, 0.35);
+  --editor-text: #e7e9ea;
+  --editor-muted: #9aa7b2;
+}
+
+/* Make the reference (read-only) code block slightly lighter so the editor contrasts more */
+body .code-display {
+  background: #1a2631;                 /* a touch lighter than editor */
+  border: 1px solid var(--editor-border);
+}
+
+/* Style the wrapper that directly contains CodeMirror (your <div> around it) */
+div:has(> .cm-editor) {
+  border: 1px solid var(--editor-border) !important;
+  border-radius: 10px;
+  background: transparent !important;  /* let the editor bg show */
+  box-shadow: 0 4px 14px var(--editor-shadow);
+  backdrop-filter: blur(2px);           /* subtle frosted-glass feel */
+}
+
+/* CodeMirror 6 editor surface */
+.cm-editor {
+  background-color: var(--editor-bg) !important;
+  color: var(--editor-text) !important;
+  border-radius: 10px;
+}
+
+/* Gutters & cursor */
+.cm-gutters {
+  background-color: transparent !important;
+  color: var(--editor-muted) !important;
+  border-right: 1px solid var(--editor-border) !important;
+}
+.cm-cursor { border-left-color: var(--editor-text) !important; }
+
+/* Active line + selection */
+.cm-activeLine { background-color: rgba(255,255,255,0.05) !important; }
+.cm-selectionBackground,
+.cm-selectionLayer .cm-selectionBackground {
+  background-color: rgba(29, 155, 240, 0.35) !important; /* accent */
+}
+
+/* Content text + placeholder + monospace tuning */
+.cm-content {
+  caret-color: var(--editor-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cm-placeholder { color: var(--editor-muted) !important; }
+
+/* Keep per-character feedback vivid on the reference block */
+body .correct { color: var(--correct); }
+body .incorrect { color: var(--incorrect); }
+
