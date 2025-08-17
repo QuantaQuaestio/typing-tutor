@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/typing-tutor/static/css/main.bcfed4fb.css",
+    "main.js": "/typing-tutor/static/js/main.a5e950cf.js",
+    "static/js/453.1f49fbaf.chunk.js": "/typing-tutor/static/js/453.1f49fbaf.chunk.js",
+    "index.html": "/typing-tutor/index.html",
+    "main.bcfed4fb.css.map": "/typing-tutor/static/css/main.bcfed4fb.css.map",
+    "main.a5e950cf.js.map": "/typing-tutor/static/js/main.a5e950cf.js.map",
+    "453.1f49fbaf.chunk.js.map": "/typing-tutor/static/js/453.1f49fbaf.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bcfed4fb.css",
+    "static/js/main.a5e950cf.js"
+  ]
+}
